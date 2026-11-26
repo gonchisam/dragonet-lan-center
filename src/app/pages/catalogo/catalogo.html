@@ -1,0 +1,33 @@
+<h2 class="mb-4">Catálogo de Productos</h2>
+
+<div class="row mb-4">
+  <div class="col-md-6 mb-2">
+    <input type="text" class="form-control" placeholder="Buscar producto..." [(ngModel)]="textoBusqueda">
+  </div>
+  <div class="col-md-6 mb-2">
+    <select class="form-select" [(ngModel)]="categoriaSeleccionada">
+      <option value="Todas">Todas las categorías</option>
+      <option value="Snacks">Snacks</option>
+      <option value="Golosinas">Golosinas</option>
+      <option value="Comida">Comida</option>
+      <option value="Bebidas">Bebidas</option>
+    </select>
+  </div>
+</div>
+
+<div class="row">
+  @for (prod of productosFiltrados; track prod.id) {
+    <div class="col-md-4 mb-3">
+      <!-- USAMOS EL COMPONENTE HIJO AQUÍ -->
+      <!-- [producto] es el @Input y (agregar) es el @Output -->
+      <app-tarjeta-producto 
+        [producto]="prod" 
+        (agregar)="irANuevoPedido($event)">
+      </app-tarjeta-producto>
+    </div>
+  } @empty {
+    <div class="col-12">
+      <div class="alert alert-warning">No se encontraron productos.</div>
+    </div>
+  }
+</div>
