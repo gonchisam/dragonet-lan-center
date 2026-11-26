@@ -31,3 +31,9 @@ Para ejecutar el proyecto localmente, sigue estos pasos desded la terminal:
 5. Abrir el navegador en: http://localhost:4200
 
 
+### 7. Uso de Imágenes Locales
+- Se implementó una carpeta `public/img` en el proyecto para almacenar las imágenes de los productos.
+- A través de la propiedad `imagen` en la interfaz `Producto`, se enlazan dinámicamente las rutas locales en las tarjetas del catálogo usando enlace de propiedades `[src]`.
+- Se utilizó la clase de Bootstrap `object-fit: cover` (vía estilos) para asegurar que todas las imágenes mantengan una proporción adecuada y no se deformen.
+
+---
