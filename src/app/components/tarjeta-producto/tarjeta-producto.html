@@ -1,0 +1,20 @@
+<div class="card shadow-sm h-100">
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title">{{ producto().nombre }}</h5>
+    <h6 class="card-subtitle mb-2 text-muted">{{ producto().categoria }}</h6>
+    <p class="card-text fs-4 fw-bold text-success mt-auto">Bs. {{ producto().precio }}</p>
+    
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <span class="badge" 
+            [ngClass]="producto().stock > 0 ? 'bg-info text-dark' : 'bg-danger'">
+        Stock: {{ producto().stock }}
+      </span>
+      
+      <button class="btn btn-sm btn-primary" 
+              [disabled]="producto().stock === 0"
+              (click)="agregar.emit(producto())">
+        {{ producto().stock === 0 ? 'Agotado' : 'Pedir' }}
+      </button>
+    </div>
+  </div>
+</div>
