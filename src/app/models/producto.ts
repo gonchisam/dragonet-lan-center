@@ -4,4 +4,5 @@ export interface Producto {
   categoria: 'Snacks' | 'Golosinas' | 'Comida' | 'Bebidas';
   precio: number;
   stock: number;
+  imagen: string;
 }
