@@ -26,4 +26,18 @@ export class Historial implements OnInit {
     if (this.filtroEstado === 'Todos') return this.pedidos;
     return this.pedidos.filter(p => p.estado === this.filtroEstado);
   }
+
+  // NUEVO: Calcular el total vendido HOY (solo pedidos pagados)
+  get ventasDelDia(): number {
+    const hoy = new Date().toDateString();
+    return this.pedidos
+      .filter(p => p.estado === 'Pagado' && new Date(p.fecha).toDateString() === hoy)
+      .reduce((sum, pedido) => sum + pedido.total, 0);
+  }
+
+  // NUEVO: Contar cuántos pedidos se hicieron HOY
+  get pedidosDelDia(): number {
+    const hoy = new Date().toDateString();
+    return this.pedidos.filter(p => new Date(p.fecha).toDateString() === hoy).length;
+  }
 }

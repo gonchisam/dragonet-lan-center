@@ -44,5 +44,5 @@ export class DbService extends Dexie {
       ]);
       console.log('Productos iniciales cargados con éxito');
     }
-  }
+  } 
 }
